@@ -1,67 +1,68 @@
 # **Core Java – Complete Wiki Page**
 
-## **Table of Contents**
+1. ## **Table of Contents**
 
-1. [[Introduction to Java](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#1-introduction-to-java)](#1-introduction-to-java)
-2. [[JDK Setup](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#2-jdk-setup)](#2-jdk-setup)
-3. [[IntelliJ IDEA Setup](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#3-intellij-idea-setup)](#3-intellij-idea-setup)
-4. [[First Code in Java](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#4-first-code-in-java)](#4-first-code-in-java)
-5. [[First Code Setup](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#5-first-code-setup)](#5-first-code-setup)
-6. [[How Java Works](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#6-how-java-works)](#6-how-java-works)
-7. [[Variables](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#7-variables)](#7-variables)
-8. [[Data Types](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#8-data-types)](#8-data-types)
-9. [[Literals](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#9-literals)](#9-literals)
-10. [[Type Conversion](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#10-type-conversion)](#10-type-conversion)
-11. [[Arithmetic Operators](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#11-arithmetic-operators)](#11-arithmetic-operators)
-12. [[Relational Operators](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#12-relational-operators)](#12-relational-operators)
-13. [[Logical Operators](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#13-logical-operators)](#13-logical-operators)
-14. [[If Else](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#14-if-else)](#14-if-else)
-15. [[If Else If](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#15-if-else-if)](#15-if-else-if)
-16. [[Ternary](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#16-ternary)](#16-ternary)
-17. [[Switch Statement](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#17-switch-statement)](#17-switch-statement)
-18. [[Need for Loops](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#18-need-for-loops)](#18-need-for-loops)
-19. [[While Loop](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#19-while-loop)](#19-while-loop)
-20. [[Do While Loop](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#20-do-while-loop)](#20-do-while-loop)
-21. [[For Loop](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#21-for-loop)](#21-for-loop)
-22. [[Which Loop to Use](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#22-which-loop-to-use)](#22-which-loop-to-use)
-23. [[Classes & Objects](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#23-classes-and-object-theory)](#23-classes-and-object-theory)
-24. [[JDK, JRE, JVM](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#24-jdk-jre-jvm)](#24-jdk-jre-jvm)
-25. [[Methods](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#25-methods)](#25-methods)
-26. [[Method Overloading](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#26-method-overloading)](#26-method-overloading)
-27. [[Stack and Heap](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#27-stack-and-heap)](#27-stack-and-heap)
-28. [[Need of Array](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#28-need-of-array)](#28-need-of-array)
-29. [[Creation of Array](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#29-creation-of-array)](#29-creation-of-array)
-30. [[Multidimensional Array](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#30-multidimensional-array)](#30-multidimensional-array)
-31. [[Jagged & 3D Array](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#31-jagged-and-3d-array)](#31-jagged-and-3d-array)
-32. [[Drawbacks of Arrays](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#32-drawbacks-of-arrays)](#32-drawbacks-of-arrays)
-33. [[Array of Objects](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#33-array-of-objects)](#33-array-of-objects)
-34. [[Enhanced For Loop](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#34-enhanced-for-loop)](#34-enhanced-for-loop)
-35. [[String](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#35-what-is-string)](#35-what-is-string)
-36. [[Mutable vs Immutable Strings](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#36-mutable-vs-immutable-strings)](#36-mutable-vs-immutable-strings)
-37. [[StringBuffer vs StringBuilder](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#37-stringbuffer-vs-stringbuilder)](#37-stringbuffer-vs-stringbuilder)
-38. [[Static Variable](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#38-static-variable)](#38-static-variable)
-39. [[Static Method](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#39-static-method)](#39-static-method)
-40. [[Encapsulation](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#40-encapsulation)](#40-encapsulation)
-41. [[Getters & Setters](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#41-getters-and-setters)](#41-getters-and-setters)
-42. [[This Keyword](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#42-this-keyword)](#42-this-keyword)
-43. [[Constructor](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#43-constructor)](#43-constructor)
-44. [[Default vs Parameterized Constructor](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#44-default-vs-parameterized-constructor)](#44-default-vs-parameterized-constructor)
-45. [[Naming Convention](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#45-naming-convention)](#45-naming-convention)
-46. [[Anonymous Object](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#46-anonymous-object)](#46-anonymous-object)
-47. [[Need for Inheritance](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#47-need-for-inheritance)](#47-need-for-inheritance)
-48. [[What is Inheritance](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#48-what-is-inheritance)](#48-what-is-inheritance)
-49. [[Single & Multilevel Inheritance](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#49-single-and-multilevel-inheritance)](#49-single-and-multilevel-inheritance)
-50. [[Multiple Inheritance](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#50-multiple-inheritance)](#50-multiple-inheritance)
-51. [[This & Super Methods](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#51-this-and-super-method)](#51-this-and-super-method)
-52. [[Method Overriding](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#52-method-overriding)](#52-method-overriding)
-53. [[Packages](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#53-packages)](#53-packages)
-54. [[Access Modifiers](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#54-access-modifiers)](#54-access-modifiers)
-55. [[Polymorphism](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#55-polymorphism)](#55-polymorphism)
-56. [[Dynamic Method Dispatch](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#56-dynamic-method-dispatch)](#56-dynamic-method-dispatch)
-57. [[Final Keyword](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#57-final-keyword)](#57-final-keyword)
-58. [[Object Class Methods](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#58-object-class-equals-tostring-hashcode)](#58-object-class-equals-tostring-hashcode)
-59. [[Upcasting & Downcasting](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#59-upcasting-and-downcasting)](#59-upcasting-and-downcasting)
-60. [[Wrapper Class](https://chatgpt.com/c/6936a197-f124-8322-9aea-20655c6f5d8b#60-wrapper-class)](#60-wrapper-class)
+1. [[Introduction to Java]]
+2. [[JDK Setup]]
+3. [[IntelliJ IDEA Setup]]
+4. [[First Code in Java]]
+5. [[First Code Setup]]
+6. [[How Java Works]]
+7. [[Variables]]
+8. [[Data Types]]
+9. [[Literals]]
+10. [[Type Conversion]]
+11. [[Arithmetic Operators]]
+12. [[Relational Operators]]
+13. [[Logical Operators]]
+14. [[If Else]]
+15. [[If Else If]]
+16. [[Ternary]]
+17. [[Switch Statement]]
+18. [[Need for Loop]]
+19. [[While Loop]]
+20. [[Do While Loop]]
+21. [[For Loop]]
+22. [[Which Loop to Use]]
+23. [[Classes and Object Theory]]
+24. [[JDK JRE JVM]]
+25. [[Methods]]
+26. [[Method Overloading]]
+27. [[Stack and Heap]]
+28. [[Need of Array]]
+29. [[Creation of Array]]
+30. [[Multidimensional Array]]
+31. [[Jagged and 3D Array]]
+32. [[Drawbacks of Arrays]]
+33. [[Array of Objects]]
+34. [[Enhanced For Loop]]
+35. [[What is String]]
+36. [[Mutable vs Immutable String]]
+37. [[StringBuffer vs StringBuilder]]
+38. [[Static Variable]]
+39. [[Static Method]]
+40. [[Encapsulation]]
+41. [[Getters and Setters]]
+42. [[This Keyword]]
+43. [[Constructor]]
+44. [[Default vs Parameterized Constructor]]
+45. [[Naming Convention]]
+46. [[Anonymous Object]]
+47. [[Need of Inheritance]]
+48. [[What is Inheritance]]
+49. [[Single & Multilevel Inheritance]]
+50. [[Multiple Inheritance]]
+51. [[This & Super Method]]
+52. [[Method Overriding]]
+53. [[Packages]]
+54. [[Access Modifiers]]
+55. [[Polymorphism]]
+56. [[Dynamic Method Dispatch]]
+57. [[Final Keyword]]
+58. [[Object Class Methods]]
+59. [[Upcasting & Downcasting]]
+60. [[Wrapper Class]]
+61. [[Interview Questions Index]]
 
 ---
 
