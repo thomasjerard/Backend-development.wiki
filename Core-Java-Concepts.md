@@ -1,5 +1,8 @@
+---
 
 1. ## **Table of Contents**
+
+---
 
 1. [[Introduction to Java]]
 2. [[JDK Setup]]
@@ -63,7 +66,11 @@
 60. [[Wrapper Class]]
 61. [[Interview Questions Index]]
 
+---
+
 ## **1. Introduction to Java**
+
+___
 
 Java is a high-level, object-oriented programming language known for its portability, security, and robustness. It follows the principle **“Write Once, Run Anywhere”** using the Java Virtual Machine (JVM).
 
