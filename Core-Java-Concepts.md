@@ -787,7 +787,60 @@ public class Demo {
 
 ## **53. Packages**
 
-Group related classes. 
+Packages are used to group related classes to maintain project structure, avoid naming conflicts, and organize code.
+
+### Why Use Packages?
+
+* Logical grouping of classes
+* Avoids class-name conflicts
+* Supports modular development
+* Provides access control
+* Helps maintain large projects
+
+### Folder Structure Example
+
+```
+src/
+└── com/
+    └── myapp/
+        ├── model/
+        │     └── Student.java
+        └── service/
+              └── StudentService.java
+```
+Each folder directly maps to the package name.
+Example Code
+Student.java
+package com.myapp.model;
+
+public class Student {
+    public void display() {
+        System.out.println("Inside Student Class");
+    }
+}
+
+StudentService.java
+```java
+package com.myapp.service;
+
+import com.myapp.model.Student;   // import from another package
+
+public class StudentService {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.display();
+    }
+}
+```
+
+```java
+import com.myapp.model.*;
+```
+
+### Meaning of `com.myapp.*`
+
+* This imports all classes inside the model package
+* But does NOT import sub-packages
 
 ---
 
@@ -798,44 +851,207 @@ Group related classes.
 * protected
 * default
 
+Modifier | Same Class | Same Package | Subclass (other pkg) | Other Packages
+-- | -- | -- | -- | --
+public | ✔ | ✔ | ✔ | ✔
+protected | ✔ | ✔ | ✔ | ❌
+default (no keyword) | ✔ | ✔ | ❌ | ❌
+private | ✔ | ❌ | ❌ | ❌
+
+Example:
+
+```java
+public class A {
+    public int p = 1;
+    protected int q = 2;
+    int r = 3;           // default
+    private int s = 4;
+
+    public void show() {
+        System.out.println(p + " " + q + " " + r + " " + s);
+    }
+}
+```
+
 ---
 
 ## **55. Polymorphism**
 
 Same action in different forms (overloading + overriding).
 
+Polymorphism = One action, many forms
+
+Two types:
+
+1. Compile-Time Polymorphism (Method Overloading)
+2. Runtime Polymorphism (Method Overriding)
+
+Feature | Overloading | Overriding
+-- | -- | --
+Type | Compile-time | Runtime
+Method Signature | Different | Same
+Class Relation | Same class | Parent–child
+Binding | Early binding | Late binding
+Purpose | Flexibility | Runtime behavior
+
 ---
 
 ## **56. Dynamic Method Dispatch**
 
-Method call resolved at runtime using object type.
+Method call is resolved at runtime, depending on the object, not the reference type.
+
+Example
+```java
+class A {
+    void show() {
+        System.out.println("A show");
+    }
+}
+
+class B extends A {
+    @Override
+    void show() {
+        System.out.println("B show");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        A obj = new B();  // upcasting
+        obj.show();       // Output: B show
+    }
+}
+```
 
 ---
 
 ## **57. Final Keyword**
 
-* final variable → constant
-* final method → cannot override
-* final class → cannot extend
+1. Final Variable
+```
+class Test {
+    final int VALUE = 100;   // cannot change
+}
+```
+2. Final Method
+```
+class A {
+    final void show() {
+        System.out.println("A show");
+    }
+}
 
+class B extends A {
+    // void show() {}  // ERROR: cannot override final method
+}
+```
+3. Final Class
+```
+final class A { }
+
+class B extends A { }   // ERROR
+```
 ---
 
 ## **58. Object Class Equals, toString, hashCode**
 
-Base class for all Java classes.
+Every class in Java implicitly extends Object.
+
+Commonly overridden methods:
+
+* equals()
+* hashCode()
+* toString()
+
+Example
+
+```java
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        Student s = (Student) obj;
+        return this.id == s.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return id * 31;
+    }
+
+    @Override
+    public String toString() {
+        return "Student[id=" + id + ", name=" + name + "]";
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Student s1 = new Student(1, "John");
+        System.out.println(s1); // toString()
+    }
+}
+```
 
 ---
 
 ## **59. Upcasting and Downcasting**
 
 * Upcasting: child → parent
+
+Safe, automatic.
+
+```java
+class A { }
+class B extends A { }
+
+A obj = new B();   // Upcasting
+```
+
 * Downcasting: parent → child
+
+Requires explicit cast.
+
+```java
+A obj = new B();     
+B b = (B) obj;        // safe downcast
+
+A x = new A();
+// B y = (B) x;  // ERROR → ClassCastException
+```
 
 ---
 
 ## **60. Wrapper Class**
 
 Object representation of primitive types (e.g., Integer, Double).
+
+Primitive | Wrapper
+-- | --
+int | Integer
+double | Double
+boolean | Boolean
+char | Character
+
+```
+public class Demo {
+    public static void main(String[] args) {
+        int a = 10;
+        Integer obj = Integer.valueOf(a);   // Boxing
+        int b = obj.intValue();             // Unboxing
+
+        Integer c = 20;  // Auto-boxing
+        int d = c;       // Auto-unboxing
+    }
+}
+```
 
 ---
 
