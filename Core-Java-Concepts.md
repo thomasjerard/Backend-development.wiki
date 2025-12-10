@@ -1,4 +1,3 @@
-# **Core Java – Complete Wiki Page**
 
 1. ## **Table of Contents**
 
@@ -63,12 +62,6 @@
 59. [[Upcasting & Downcasting]]
 60. [[Wrapper Class]]
 61. [[Interview Questions Index]]
-
----
-
-# **Core Java – Complete Wiki Page**
-
----
 
 ## **1. Introduction to Java**
 
