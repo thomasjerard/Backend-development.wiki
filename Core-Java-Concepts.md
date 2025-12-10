@@ -127,6 +127,7 @@ Variables are containers used to store data. Types:
 * Instance
 * Static
 * Local
+* Reference
 
 Type of Variable | Declared In | Memory | Lifetime | Who Owns It?
 -- | -- | -- | -- | --
@@ -537,6 +538,19 @@ for(int x : arr){}
 ## **35. What is String**
 
 A sequence of characters stored as char array (immutable).
+(by def value is null)
+
+# String Pool (Intern Pool)
+
+The **String Pool** is a special memory area inside the **Heap**, specifically in the **Method Area / Metaspace region**.
+
+When you create a String using **string literal**, Java stores it in the **String Pool**.
+
+### Example:
+```java
+String s1 = "Hello";
+String s2 = "Hello";  // does NOT create a new object
+```
 
 ---
 
@@ -554,15 +568,42 @@ A sequence of characters stored as char array (immutable).
 
 ---
 
-## **38. Static Variable**
+# 38. Static Variable
 
-Shared across all objects.
+A **static variable** (also called a *class variable*) is shared across **all objects** of the class.
 
----
+## Key Points
+- Stored in the **Method Area / Metaspace** of JVM (not in heap).
+- Only **one copy** exists for the entire class.
+- Loaded and initialized **when the class is loaded** by the ClassLoader.
+- Accessed using the **class name** (recommended).
 
-## **39. Static Method**
+### Memory Behavior
+- When JVM loads a class, it allocates memory for all **static variables**.
+- Remains in memory until the program ends or class is unloaded.
+- Shared by all instances → changing it in one object changes it for all.
 
-Belongs to class, no object needed.
+### Example
+
+```
+class Counter {
+    static int count = 0; // static variable
+
+    Counter() {
+        count++; // shared across all objects
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        new Counter();
+        new Counter();
+        new Counter();
+
+        System.out.println(Counter.count); // Output: 3
+    }
+}
+```
 
 ---
 
@@ -584,9 +625,28 @@ Refers to current object.
 
 ---
 
-## **43. Constructor**
+# 43. Constructor
 
-Special method to initialize objects.
+A **constructor** is a special method used to **initialize objects**.  
+It is called **automatically** when an object is created using the `new` keyword.
+
+---
+
+## Key Points
+- Constructor name must be **same as the class name**.
+- It **does not have a return type** (not even void).
+- Used to **assign initial values** to object variables.
+- Automatically invoked during **object creation**.
+
+---
+
+# Memory Allocation During Object Creation
+
+When you create an object:
+
+```java
+Student s = new Student();
+```
 
 ---
 
@@ -633,11 +693,42 @@ One class acquires properties of another:
 * Single: A → B
 * Multilevel: A → B → C
 
+```java
+class A {
+    void methodA() {
+        System.out.println("Class A");
+    }
+}
+
+class B extends A {    // B inherits A
+    void methodB() {
+        System.out.println("Class B");
+    }
+}
+
+class C extends B {    // C inherits B (and indirectly A)
+    void methodC() {
+        System.out.println("Class C");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        C obj = new C();
+        obj.methodA(); // from A
+        obj.methodB(); // from B
+        obj.methodC(); // from C
+    }
+}
+
+```
+
 ---
 
 ## **50. Multiple Inheritance**
 
 Not supported through classes (ambiguity). Supported via interfaces.
+Ex: If A and B are the parent class of C, C will face ambiguity in choosing a method Y() which is defined in both A and B class.
 
 ---
 
@@ -648,15 +739,55 @@ Not supported through classes (ambiguity). Supported via interfaces.
 
 ---
 
-## **52. Method Overriding**
+---
 
-Child class redefines parent method.
+# 52. Method Overriding
+
+**Method Overriding** occurs when a **child class redefines a method** already present in the parent class with the **same name, parameters, and return type**.
+
+It is used to achieve **runtime polymorphism**.
+
+---
+
+## ✅ Rules for Method Overriding
+1. Method name must be **same**.
+2. Parameter list must be **same** (signature matches).
+3. Return type must be **same** (or covariant).
+4. Child method **cannot reduce visibility**.
+5. Only **inherited methods** can be overridden.
+6. `static`, `final`, and `private` methods **cannot** be overridden.
+
+---
+
+## ✅ Example: Method Overriding
+
+```java
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {                     // overriding parent method
+        System.out.println("Dog barks");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Animal a = new Dog();          // Upcasting
+        a.sound();                     // Output: Dog barks
+    }
+}
+```
 
 ---
 
 ## **53. Packages**
 
-Group related classes.
+Group related classes. 
 
 ---
 
