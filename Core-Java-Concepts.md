@@ -128,12 +128,72 @@ Variables are containers used to store data. Types:
 * Static
 * Local
 
+Type of Variable | Declared In | Memory | Lifetime | Who Owns It?
+-- | -- | -- | -- | --
+Instance | Inside class, outside methods | Heap | As long as object exists | Each object has its own copy
+Static | Inside class with static | Method Area | Entire program | Shared by all objects
+Local | Inside method/block | Stack | Only during method execution | No one; temporary
+Parameter | Method parameters | Stack | During method call | Provided by caller
+
 ---
 
 ## **8. Data Types**
 
-* **Primitive:** byte, short, int, long, float, double, char, boolean
-* **Non-primitive:** String, arrays, classes
+## Data Types in Java
+
+Java data types are divided into **Primitive** and **Non-Primitive** types.
+
+---
+
+### 1. Primitive Data Types
+
+These store **single values** and are predefined by Java.
+
+| Type    | Size       | Range                                      | Default Value |
+|---------|-----------|--------------------------------------------|---------------|
+| byte    | 1 byte    | -128 to 127                                | 0             |
+| short   | 2 bytes   | -32,768 to 32,767                          | 0             |
+| int     | 4 bytes   | -2^31 to 2^31-1                            | 0             |
+| long    | 8 bytes   | -2^63 to 2^63-1                            | 0L            |
+| float   | 4 bytes   | ±3.40282347E+38                             | 0.0f          |
+| double  | 8 bytes   | ±1.79769313486231570E+308                  | 0.0d          |
+| char    | 2 bytes   | '\u0000' to '\uffff' (0 to 65,535)        | '\u0000'      |
+| boolean | 1 bit*    | true or false                               | false         |
+
+> *Memory used by boolean depends on JVM implementation.*
+
+---
+
+### 2. Non-Primitive Data Types
+These are **objects or references** and are created by the programmer.
+
+| Type      | Description                                           |
+|-----------|-------------------------------------------------------|
+| String    | Sequence of characters, immutable object             |
+| Arrays    | Collection of similar data types                     |
+| Classes   | Custom user-defined types                             |
+| Interfaces| Defines a contract for classes                        |
+| Enum      | Defines a fixed set of constants                      |
+
+**Notes:**
+- Primitive types have fixed memory and default values.  
+- Non-primitive types store references in memory (heap) and default is `null`.  
+- Memory for non-primitives depends on the JVM and the object size.
+
+---
+
+### Example:
+
+```java
+// Primitive
+int age = 25;
+double salary = 45000.50;
+boolean isActive = true;
+
+// Non-Primitive
+String name = "John";
+int[] numbers = {1, 2, 3};
+```
 
 ---
 
@@ -141,12 +201,112 @@ Variables are containers used to store data. Types:
 
 Values assigned directly to variables (e.g., `10`, `'A'`, `true`).
 
+Java allows numbers to be written in different ways for readability and precision.
+
+---
+
+### 1. Integer Literals
+```
+// Decimal (base 10)
+int decimal = 100;
+int negative = -25;
+
+// Binary (base 2) - Java 7+
+int binary = 0b1010;  // 10 in decimal
+
+// Octal (base 8)
+int octal = 012;  // 10 in decimal
+
+// Hexadecimal (base 16)
+int hex = 0x1A;   // 26 in decimal
+
+// Special Representation using Underscores
+
+int salary = 10_000;           // same as 10000
+long population = 7_900_000_000L;
+```
+
+---
+
+### 2. Floating-Point Literals
+```
+`// Decimal notation`
+`double pi = 3.14159;`
+
+// Scientific notation
+double avogadro = 6.022e23;    // 6.022 × 10^23
+double largeNum = 10e10;       // 10 × 10^10 = 100000000000.0
+
+// Suffixes
+float fValue = 3.14f;          // float literal
+double dValue = 3.14;          // double literal (default)
+```
+
+---
+
+### 3. Notes
+```
+// Underscores cannot appear at the start or end of a number, or next to a decimal point
+// int invalid = _1000;      // ❌
+// double invalid2 = 10_.5;  // ❌
+
+// Scientific notation is case-insensitive
+double d1 = 1.23e3; // 1230.0
+double d2 = 1.23E3; // 1230.0
+```
+
+---
+
+### 4. Example Combining Both
+```
+int worldPopulation = 7_900_000_000;
+double distanceToSun = 1.496e8;  // in km
+double hugeNumber = 10e10;
+```
+
 ---
 
 ## **10. Type Conversion**
 
-* **Implicit (Widening)**
-* **Explicit (Narrowing)**
+### 1. Implicit Conversion (Widening)
+Also called Automatic Type Conversion.
+Happens when a smaller data type is assigned to a larger data type.
+
+✔ No data loss
+✔ Done automatically by Java
+
+Order: byte → short → int → long → float → double
+
+Example:
+
+```
+// Implicit (Widening) Conversion
+int num = 10;
+double result = num;  // int automatically converted to double
+
+System.out.println(result);  // Output: 10.0
+```
+
+---
+
+### 2. Explicit Conversion (Narrowing)
+Also called Manual Type Conversion.
+Happens when a larger data type is assigned to a smaller data type.
+
+❗ Possible data loss
+❗ Must be done manually using cast operator ()
+
+Order: double → float → long → int → short → byte
+
+Example:
+
+```
+// Explicit (Narrowing) Conversion
+double value = 10.99;
+int result = (int) value;   // manual conversion required
+
+System.out.println(result);  // Output: 10
+```
 
 ---
 
@@ -228,6 +388,43 @@ Used when number of iterations is known.
 
 Class → blueprint; Object → instance of class.
 
+# 23. Classes and Object Theory
+
+In Java, **everything revolves around objects**, which are instances of classes.
+
+## 1. Class
+- A **class is a blueprint or template** for creating objects.
+- It defines **properties (fields/variables)** and **behaviors (methods)**.
+- Classes themselves **do not occupy memory** until objects are created.
+
+**Example:**
+```java
+class Car {
+    String color;        // property
+    int speed;           // property
+
+    void drive() {       // behavior
+        System.out.println("Car is driving at " + speed + " km/h");
+    }
+}
+```
+
+## 2. Object
+
+An object is an instance of a class.
+
+Objects are created using the new keyword.
+
+Each object has its own copy of instance variables.
+
+Example:
+
+```
+Car myCar = new Car();  // creating an object
+myCar.color = "Red";
+myCar.speed = 120;
+myCar.drive();      
+```
 ---
 
 ## **24. JDK, JRE, JVM**
@@ -235,6 +432,34 @@ Class → blueprint; Object → instance of class.
 * **JDK**: Development kit
 * **JRE**: Runtime environment
 * **JVM**: Executes bytecode
+
+Java programs rely on three main components to develop, run, and execute code.
+
+### 1. JVM (Java Virtual Machine)
+
+* JVM is the engine that executes Java bytecode.
+* Provides platform independence: "Write once, run anywhere."
+* Converts .class bytecode into machine code.
+* Handles memory management, garbage collection, and runtime execution.
+
+Example:
+
+```
+javac Hello.java   # compiles to Hello.class
+java Hello         # JVM executes Hello.class
+```
+
+### 2. JRE (Java Runtime Environment)
+
+* JRE is the environment needed to run Java programs.
+* Contains JVM + core libraries + supporting files.
+* You cannot compile code with just JRE; only run it.
+
+### 3. JDK (Java Development Kit)
+
+* JDK is the full development kit.
+* Includes JRE + compilers + debugging tools + other utilities.
+* Used for writing, compiling, and running Java programs.
 
 ---
 
